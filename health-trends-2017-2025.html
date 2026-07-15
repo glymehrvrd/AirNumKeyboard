@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>2017–2025 健康趋势看板</title>
+  <style>
+    :root {
+      --ink: #162523;
+      --muted: #64716f;
+      --paper: #f4f7f5;
+      --card: #ffffff;
+      --line: #dce5e1;
+      --teal: #0f766e;
+      --teal-soft: #dff3ef;
+      --amber: #b86a16;
+      --amber-soft: #fff0d8;
+      --red: #b64b3b;
+      --red-soft: #fde9e5;
+      --blue: #4b65b2;
+      --blue-soft: #e9edfb;
+      --shadow: 0 14px 40px rgba(29, 53, 49, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 5% 0%, rgba(15, 118, 110, 0.11), transparent 25rem),
+        var(--paper);
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+
+    button { font: inherit; }
+
+    .skip-link {
+      position: fixed;
+      top: 0.5rem;
+      left: 0.5rem;
+      z-index: 20;
+      padding: 0.55rem 0.8rem;
+      color: white;
+      background: var(--teal);
+      border-radius: 0.5rem;
+      transform: translateY(-150%);
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .shell {
+      width: min(1240px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.2rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.92rem;
+      font-weight: 750;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 2rem;
+      height: 2rem;
+      place-items: center;
+      color: white;
+      background: var(--teal);
+      border-radius: 0.65rem;
+      box-shadow: 0 8px 18px rgba(15, 118, 110, 0.23);
+    }
+
+    .print-button {
+      padding: 0.55rem 0.85rem;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 0.65rem;
+      cursor: pointer;
+    }
+
+    .print-button:hover { background: white; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(2rem, 6vw, 4.5rem);
+      color: #f7fffd;
+      background: #113c38;
+      border-radius: 1.6rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -8rem;
+      bottom: -12rem;
+      width: 30rem;
+      height: 30rem;
+      content: "";
+      background: radial-gradient(circle, rgba(82, 191, 172, 0.33), transparent 67%);
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.7rem;
+      color: #98d9cc;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(2.1rem, 6vw, 4.2rem);
+      line-height: 1.08;
+      letter-spacing: -0.045em;
+    }
+
+    .hero-copy {
+      max-width: 660px;
+      margin: 1.2rem 0 0;
+      color: #cde2de;
+      font-size: 1rem;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1.6rem;
+    }
+
+    .hero-chip {
+      padding: 0.44rem 0.7rem;
+      color: #e8f7f4;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    main { padding: 2rem 0 4rem; }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 2.8rem 0 1rem;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      letter-spacing: -0.025em;
+    }
+
+    .section-heading p {
+      max-width: 620px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .focus-card,
+    .chart-card,
+    .panel {
+      background: var(--card);
+      border: 1px solid rgba(220, 229, 225, 0.85);
+      border-radius: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .focus-card {
+      min-height: 196px;
+      padding: 1.2rem;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .status::before {
+      width: 0.42rem;
+      height: 0.42rem;
+      content: "";
+      background: currentColor;
+      border-radius: 50%;
+    }
+
+    .status.attention { color: var(--red); background: var(--red-soft); }
+    .status.followup { color: var(--amber); background: var(--amber-soft); }
+    .status.stable { color: var(--teal); background: var(--teal-soft); }
+    .status.context { color: var(--blue); background: var(--blue-soft); }
+
+    .metric {
+      display: flex;
+      align-items: baseline;
+      gap: 0.35rem;
+      margin-top: 1.1rem;
+    }
+
+    .metric strong {
+      font-size: 1.8rem;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .focus-card h3 {
+      margin: 0.75rem 0 0.25rem;
+      font-size: 0.98rem;
+    }
+
+    .focus-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    .charts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .chart-card {
+      overflow: hidden;
+      padding: 1.2rem;
+    }
+
+    .chart-card.wide { grid-column: 1 / -1; }
+
+    .chart-head {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .chart-head h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .chart-head p {
+      margin: 0.2rem 0 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .trend-tag {
+      flex: none;
+      padding: 0.3rem 0.52rem;
+      color: var(--teal);
+      background: var(--teal-soft);
+      border-radius: 0.45rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .trend-tag.up { color: var(--amber); background: var(--amber-soft); }
+
+    .chart {
+      width: 100%;
+      min-height: 250px;
+    }
+
+    .chart svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .grid-line { stroke: #e8eeeb; stroke-width: 1; }
+    .axis-label { fill: #7b8785; font-size: 11px; }
+    .threshold-line { stroke: #b7c1be; stroke-width: 1.2; stroke-dasharray: 5 5; }
+    .threshold-label { fill: #7d8987; font-size: 10px; font-weight: 650; }
+    .series-path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.8; }
+    .point { stroke: white; stroke-width: 2.4; transition: r 120ms ease; }
+    .point:hover, .point:focus { r: 6; outline: none; }
+    .range-band { fill: rgba(15, 118, 110, 0.08); }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1rem;
+      margin-top: 0.45rem;
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .legend-swatch {
+      width: 0.7rem;
+      height: 0.7rem;
+      background: var(--swatch);
+      border-radius: 50%;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1rem;
+    }
+
+    .panel { padding: 1.3rem; }
+
+    .panel h3 { margin: 0 0 1rem; font-size: 1rem; }
+
+    .timeline {
+      display: grid;
+      gap: 0;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 4.2rem 1fr;
+      gap: 0.9rem;
+      padding: 0.75rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .timeline-row:first-child { border-top: 0; padding-top: 0; }
+
+    .timeline-year {
+      color: var(--teal);
+      font-weight: 850;
+    }
+
+    .timeline-row p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .action-list {
+      display: grid;
+      gap: 0.8rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .action-list li {
+      position: relative;
+      padding: 0.8rem 0.85rem 0.8rem 2.3rem;
+      background: #f7faf8;
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+      font-size: 0.84rem;
+    }
+
+    .action-list li::before {
+      position: absolute;
+      top: 0.78rem;
+      left: 0.8rem;
+      display: grid;
+      width: 1.05rem;
+      height: 1.05rem;
+      place-items: center;
+      color: white;
+      content: attr(data-step);
+      background: var(--teal);
+      border-radius: 50%;
+      font-size: 0.65rem;
+      font-weight: 850;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      min-width: 940px;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    th, td {
+      padding: 0.75rem 0.8rem;
+      text-align: right;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    th {
+      color: #53605e;
+      background: #edf4f1;
+      font-size: 0.72rem;
+      letter-spacing: 0.025em;
+    }
+
+    th:first-child, td:first-child, th:last-child, td:last-child { text-align: left; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #f8fbfa; }
+
+    .cell-alert {
+      color: var(--red);
+      font-weight: 800;
+    }
+
+    .cell-watch {
+      color: var(--amber);
+      font-weight: 800;
+    }
+
+    .notes {
+      margin-top: 1rem;
+      padding: 1rem 1.1rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.64);
+      border: 1px solid var(--line);
+      border-radius: 0.8rem;
+      font-size: 0.78rem;
+    }
+
+    .notes strong { color: var(--ink); }
+
+    footer {
+      padding: 2rem 0 3rem;
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-align: center;
+    }
+
+    @media (max-width: 960px) {
+      .focus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .story-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .shell { width: min(100% - 20px, 1240px); }
+      .topbar { padding: 0.8rem 0; }
+      .hero { border-radius: 1.1rem; }
+      .charts { grid-template-columns: 1fr; }
+      .chart-card.wide { grid-column: auto; }
+      .section-heading { align-items: start; flex-direction: column; }
+    }
+
+    @media (max-width: 500px) {
+      .focus-grid { grid-template-columns: 1fr; }
+      .hero { padding: 1.5rem; }
+      .hero-copy { font-size: 0.9rem; }
+      .chart-card { padding: 0.9rem; }
+      .chart-head { flex-direction: column; }
+      .focus-card { min-height: auto; }
+    }
+
+    @media print {
+      @page { margin: 12mm; size: A4 landscape; }
+      body { background: white; }
+      .shell { width: 100%; }
+      .topbar, .print-button { display: none; }
+      .hero { color: var(--ink); background: white; border: 1px solid var(--line); box-shadow: none; }
+      .hero-copy, .eyebrow { color: var(--muted); }
+      .hero-chip { color: var(--ink); border-color: var(--line); }
+      .focus-card, .chart-card, .panel, .table-wrap { break-inside: avoid; box-shadow: none; }
+      main { padding-top: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="shell">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">＋</span>
+        个人健康趋势
+      </div>
+      <button class="print-button" type="button" onclick="window.print()">打印 / 保存 PDF</button>
+    </div>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-content">
+        <p class="eyebrow">Longitudinal health review · 9 years</p>
+        <h1 id="page-title">2017–2025<br>健康趋势看板</h1>
+        <p class="hero-copy">
+          九次年度体检的核心指标纵向整理。整体未见紧急异常；当前最值得确认的是
+          HbA1c 上升、边缘性血脂变化与一次性 BUN 升高。
+        </p>
+        <div class="hero-chips" aria-label="总体状态">
+          <span class="hero-chip">血压与 BMI 稳定</span>
+          <span class="hero-chip">肝功能与腹部超声正常</span>
+          <span class="hero-chip">甲状腺功能正常</span>
+          <span class="hero-chip">数据截至 2025-10-09</span>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main class="shell" id="main">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Current focus</p>
+        <h2>2025 年重点</h2>
+      </div>
+      <p>数值应结合复查、症状及家族史判断；“临界”不等于已经患病。</p>
+    </div>
+
+    <section class="focus-grid" aria-label="2025年重点指标">
+      <article class="focus-card">
+        <span class="status attention">建议确认</span>
+        <div class="metric"><strong>5.7</strong><span>%</span></div>
+        <h3>糖化血红蛋白</h3>
+        <p>达到指南建议进一步做 OGTT 的筛查阈值，较 2024 年上升 0.4。</p>
+      </article>
+      <article class="focus-card">
+        <span class="status followup">边缘水平</span>
+        <div class="metric"><strong>3.39 / 1.71</strong><span>mmol/L</span></div>
+        <h3>LDL / 甘油三酯</h3>
+        <p>LDL 位于低危目标上缘；甘油三酯仅高于参考值 0.01。</p>
+      </article>
+      <article class="focus-card">
+        <span class="status followup">复查即可</span>
+        <div class="metric"><strong>8.8</strong><span>mmol/L</span></div>
+        <h3>尿素氮 BUN</h3>
+        <p>肌酐、eGFR、尿常规及肾脏超声均正常，更像饮食或水分影响。</p>
+      </article>
+      <article class="focus-card">
+        <span class="status stable">整体稳定</span>
+        <div class="metric"><strong>112 / 79</strong><span>mmHg</span></div>
+        <h3>血压与体重</h3>
+        <p>BMI 21.78；肝肾结构、血常规主体及甲状腺功能未见异常。</p>
+      </article>
+    </section>
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Trends</p>
+        <h2>核心指标趋势</h2>
+      </div>
+      <p>将鼠标停留或用键盘聚焦数据点，可查看对应年份数值。</p>
+    </div>
+
+    <section class="charts" aria-label="健康指标趋势图">
+      <article class="chart-card wide">
+        <div class="chart-head">
+          <div>
+            <h3>血脂四项</h3>
+            <p>单位：mmol/L · 2024 总胆固醇达峰后回落，LDL 仍在上缘</p>
+          </div>
+          <span class="trend-tag">总胆固醇改善</span>
+        </div>
+        <div class="chart" id="lipid-chart"></div>
+      </article>
+
+      <article class="chart-card">
+        <div class="chart-head">
+          <div>
+            <h3>糖化血红蛋白 HbA1c</h3>
+            <p>单位：% · 2025 年首次达到 5.7</p>
+          </div>
+          <span class="trend-tag up">需要确认</span>
+        </div>
+        <div class="chart" id="a1c-chart"></div>
+      </article>
+
+      <article class="chart-card">
+        <div class="chart-head">
+          <div>
+            <h3>尿素氮 BUN</h3>
+            <p>单位：mmol/L · 2025 年出现孤立升高</p>
+          </div>
+          <span class="trend-tag up">单次升高</span>
+        </div>
+        <div class="chart" id="bun-chart"></div>
+      </article>
+
+      <article class="chart-card">
+        <div class="chart-head">
+          <div>
+            <h3>红细胞压积 HCT</h3>
+            <p>单位：% · 2018、2021 年偏高，之后保持正常</p>
+          </div>
+          <span class="trend-tag">目前正常</span>
+        </div>
+        <div class="chart" id="hct-chart"></div>
+      </article>
+
+      <article class="chart-card">
+        <div class="chart-head">
+          <div>
+            <h3>体重指数 BMI</h3>
+            <p>健康参考带：18.5–23.9 kg/m²</p>
+          </div>
+          <span class="trend-tag">长期稳定</span>
+        </div>
+        <div class="chart" id="bmi-chart"></div>
+      </article>
+    </section>
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Interpretation</p>
+        <h2>纵向解读</h2>
+      </div>
+    </div>
+
+    <section class="story-grid">
+      <article class="panel">
+        <h3>关键变化时间线</h3>
+        <div class="timeline">
+          <div class="timeline-row">
+            <span class="timeline-year">2017–18</span>
+            <p>首次出现电轴右偏；2018 年胆固醇、LDL、尿酸及红细胞压积轻度升高。</p>
+          </div>
+          <div class="timeline-row">
+            <span class="timeline-year">2019–21</span>
+            <p>鼻炎/鼻中隔偏曲逐渐成为持续发现；2021 年红细胞压积再次短暂升高。</p>
+          </div>
+          <div class="timeline-row">
+            <span class="timeline-year">2022–23</span>
+            <p>ESS 评分 10、一次窦性心动过缓；2023 年肺通气功能轻度异常，均缺少后续专项复查。</p>
+          </div>
+          <div class="timeline-row">
+            <span class="timeline-year">2024</span>
+            <p>总胆固醇升至 5.77；甲状腺回声欠均，但甲功及超声结论正常。</p>
+          </div>
+          <div class="timeline-row">
+            <span class="timeline-year">2025</span>
+            <p>总胆固醇回落；HbA1c 升至 5.7，TG 临界升高，BUN 单次轻度升高；电轴右偏与 2017 年相近。</p>
+          </div>
+        </div>
+      </article>
+
+      <aside class="panel">
+        <h3>建议按此顺序处理</h3>
+        <ol class="action-list">
+          <li data-step="1"><strong>现在复查：</strong>空腹血糖、HbA1c；需要明确时完成 OGTT。</li>
+          <li data-step="2"><strong>同步复查：</strong>空腹血脂、BUN/肌酐；检查前正常饮水并避免剧烈运动。</li>
+          <li data-step="3"><strong>补充风险：</strong>可测 ApoB 与一次 Lp(a)，并核对早发心脑血管病家族史。</li>
+          <li data-step="4"><strong>按症状就诊：</strong>若持续打鼾嗜睡、咳喘气短，分别评估睡眠与肺功能。</li>
+        </ol>
+      </aside>
+    </section>
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Source data</p>
+        <h2>年度数据表</h2>
+      </div>
+      <p>“—”表示该年报告未提供相应项目。</p>
+    </div>
+
+    <div class="table-wrap" role="region" aria-label="年度健康数据表" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>年份</th>
+            <th>BMI</th>
+            <th>总胆固醇</th>
+            <th>LDL</th>
+            <th>甘油三酯</th>
+            <th>HbA1c</th>
+            <th>BUN</th>
+            <th>HCT</th>
+            <th>当年主要提示</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>2017</td><td>20.91</td><td>4.31</td><td>2.88</td><td>1.12</td><td>—</td><td>5.60</td><td>48.4%</td><td>电轴右偏 +97°</td></tr>
+          <tr><td>2018</td><td>22.98</td><td class="cell-watch">5.37</td><td class="cell-watch">3.52</td><td>1.35</td><td>5.4</td><td>5.50</td><td class="cell-watch">51.1%</td><td>血脂、尿酸轻高；痔疮</td></tr>
+          <tr><td>2019</td><td>22.69</td><td>4.27</td><td>2.66</td><td>0.86</td><td>5.2</td><td>5.30</td><td>47.3%</td><td>鼻中隔偏曲、咽充血</td></tr>
+          <tr><td>2020</td><td>22.47</td><td>5.15</td><td class="cell-watch">3.54</td><td>0.93</td><td>5.4</td><td>6.32</td><td>45.6%</td><td>ESS 7；尿蛋白±</td></tr>
+          <tr><td>2021</td><td>21.38</td><td>4.65</td><td>2.90</td><td>1.34</td><td>5.1</td><td>4.20</td><td class="cell-watch">51.6%</td><td>红细胞压积短暂升高</td></tr>
+          <tr><td>2022</td><td>21.38</td><td>4.85</td><td>3.07</td><td>0.93</td><td>5.4</td><td>6.20</td><td>47.6%</td><td>ESS 10；窦性心动过缓</td></tr>
+          <tr><td>2023</td><td>22.00</td><td>4.94</td><td>3.22</td><td>1.32</td><td>5.4</td><td>5.41</td><td>46.2%</td><td>肺通气功能轻度异常</td></tr>
+          <tr><td>2024</td><td>22.69</td><td class="cell-alert">5.77</td><td>3.26</td><td>1.46</td><td>5.3</td><td>5.60</td><td>47.6%</td><td>总胆固醇升高；痔疮</td></tr>
+          <tr><td>2025</td><td>21.78</td><td>5.13</td><td class="cell-watch">3.39</td><td class="cell-watch">1.71</td><td class="cell-alert">5.7</td><td class="cell-alert">8.80</td><td>48.2%</td><td>糖脂代谢边缘变化；BUN升高</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="notes">
+      <strong>说明：</strong>数据来自 2017–2025 年体检报告，不同医院、年份的参考区间与检测方法存在差异。
+      图中阈值用于提示复查，不用于自行诊断或用药。页面未包含姓名、电话或证件号码等身份信息。
+    </div>
+  </main>
+
+  <footer class="shell">
+    本页面仅用于个人健康数据整理，不替代医生面诊与正式诊断。
+  </footer>
+
+  <script>
+    const YEARS = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
+
+    const chartConfigs = [
+      {
+        id: "lipid-chart",
+        title: "2017至2025年血脂趋势",
+        min: 0,
+        max: 6.2,
+        decimals: 1,
+        series: [
+          { name: "总胆固醇", color: "#b64b3b", values: [4.31, 5.37, 4.27, 5.15, 4.65, 4.85, 4.94, 5.77, 5.13] },
+          { name: "LDL", color: "#d38a26", values: [2.88, 3.52, 2.66, 3.54, 2.90, 3.07, 3.22, 3.26, 3.39] },
+          { name: "HDL", color: "#0f8b80", values: [1.20, 1.41, 1.25, 1.29, 1.24, 1.58, 1.37, 1.26, 1.20] },
+          { name: "甘油三酯", color: "#526bb8", values: [1.12, 1.35, 0.86, 0.93, 1.34, 0.93, 1.32, 1.46, 1.71] }
+        ],
+        thresholds: [
+          { value: 3.4, label: "低危 LDL 目标 3.4" },
+          { value: 1.7, label: "TG 参考线 1.7" }
+        ]
+      },
+      {
+        id: "a1c-chart",
+        title: "2017至2025年糖化血红蛋白趋势",
+        min: 4.8,
+        max: 6.1,
+        decimals: 1,
+        series: [
+          { name: "HbA1c", color: "#b64b3b", values: [null, 5.4, 5.2, 5.4, 5.1, 5.4, 5.4, 5.3, 5.7] }
+        ],
+        thresholds: [{ value: 5.7, label: "进一步评估阈值 5.7" }]
+      },
+      {
+        id: "bun-chart",
+        title: "2017至2025年尿素氮趋势",
+        min: 3.5,
+        max: 9.5,
+        decimals: 1,
+        series: [
+          { name: "BUN", color: "#d38a26", values: [5.60, 5.50, 5.30, 6.32, 4.20, 6.20, 5.41, 5.60, 8.80] }
+        ],
+        thresholds: [{ value: 8.3, label: "2025 参考上限 8.3" }]
+      },
+      {
+        id: "hct-chart",
+        title: "2017至2025年红细胞压积趋势",
+        min: 43,
+        max: 53,
+        decimals: 0,
+        series: [
+          { name: "HCT", color: "#526bb8", values: [48.4, 51.1, 47.3, 45.6, 51.6, 47.6, 46.2, 47.6, 48.2] }
+        ],
+        thresholds: [{ value: 50, label: "体检参考上限 50%" }]
+      },
+      {
+        id: "bmi-chart",
+        title: "2017至2025年体重指数趋势",
+        min: 18,
+        max: 25,
+        decimals: 0,
+        band: { min: 18.5, max: 23.9, label: "健康参考范围" },
+        series: [
+          { name: "BMI", color: "#0f8b80", values: [20.91, 22.98, 22.69, 22.47, 21.38, 21.38, 22.00, 22.69, 21.78] }
+        ]
+      }
+    ];
+
+    function renderChart(config) {
+      const host = document.getElementById(config.id);
+      const width = config.id === "lipid-chart" ? 1040 : 720;
+      const height = 320;
+      const margin = { top: 20, right: 26, bottom: 42, left: 48 };
+      const plotWidth = width - margin.left - margin.right;
+      const plotHeight = height - margin.top - margin.bottom;
+      const x = (index) => margin.left + (plotWidth * index) / (YEARS.length - 1);
+      const y = (value) => margin.top + ((config.max - value) / (config.max - config.min)) * plotHeight;
+      const tickCount = 5;
+      const yFormat = (value) => Number(value).toFixed(config.decimals);
+
+      let content = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="${config.id}-title">`;
+      content += `<title id="${config.id}-title">${config.title}</title>`;
+
+      if (config.band) {
+        const top = y(config.band.max);
+        const bottom = y(config.band.min);
+        content += `<rect class="range-band" x="${margin.left}" y="${top}" width="${plotWidth}" height="${bottom - top}">`;
+        content += `<title>${config.band.label}：${config.band.min}–${config.band.max}</title></rect>`;
+      }
+
+      for (let index = 0; index <= tickCount; index += 1) {
+        const value = config.min + ((config.max - config.min) * index) / tickCount;
+        const yPos = y(value);
+        content += `<line class="grid-line" x1="${margin.left}" y1="${yPos}" x2="${width - margin.right}" y2="${yPos}"></line>`;
+        content += `<text class="axis-label" x="${margin.left - 9}" y="${yPos + 4}" text-anchor="end">${yFormat(value)}</text>`;
+      }
+
+      YEARS.forEach((year, index) => {
+        content += `<text class="axis-label" x="${x(index)}" y="${height - 14}" text-anchor="middle">${year}</text>`;
+      });
+
+      (config.thresholds || []).forEach((threshold) => {
+        const yPos = y(threshold.value);
+        content += `<line class="threshold-line" x1="${margin.left}" y1="${yPos}" x2="${width - margin.right}" y2="${yPos}"></line>`;
+        content += `<text class="threshold-label" x="${width - margin.right - 3}" y="${yPos - 6}" text-anchor="end">${threshold.label}</text>`;
+      });
+
+      config.series.forEach((series) => {
+        let path = "";
+        let drawing = false;
+
+        series.values.forEach((value, index) => {
+          if (value === null || value === undefined) {
+            drawing = false;
+            return;
+          }
+          path += `${drawing ? " L" : " M"} ${x(index).toFixed(2)} ${y(value).toFixed(2)}`;
+          drawing = true;
+        });
+
+        content += `<path class="series-path" d="${path.trim()}" stroke="${series.color}"></path>`;
+
+        series.values.forEach((value, index) => {
+          if (value === null || value === undefined) return;
+          content += `<circle class="point" tabindex="0" cx="${x(index)}" cy="${y(value)}" r="4.4" fill="${series.color}">`;
+          content += `<title>${YEARS[index]} · ${series.name}: ${value}</title></circle>`;
+        });
+      });
+
+      content += "</svg>";
+      content += '<div class="chart-legend" aria-label="图例">';
+      config.series.forEach((series) => {
+        content += `<span class="legend-item"><span class="legend-swatch" style="--swatch:${series.color}"></span>${series.name}</span>`;
+      });
+      if (config.band) {
+        content += `<span class="legend-item"><span class="legend-swatch" style="--swatch:rgba(15,118,110,.16)"></span>${config.band.label}</span>`;
+      }
+      content += "</div>";
+      host.innerHTML = content;
+    }
+
+    chartConfigs.forEach(renderChart);
+  </script>
+</body>
+</html>
